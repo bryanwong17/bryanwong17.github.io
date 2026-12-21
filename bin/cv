@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Build the CV from main.tex: the PDF in assets/pdf, and the page images and links for the CV tab.
+# Usage: bin/cv 202612_Bryan_CV   (then set cv_pdf, cv_updated and cv_pages in _pages/cv.md)
+# Needs pdflatex, poppler, mutool, python3 and ImageMagick.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+name=${1:?give the PDF name without .pdf}
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+for _ in 1 2; do
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$work" main.tex > "$work/out.txt" || { tail -20 "$work/out.txt"; exit 1; }
+done
+cp "$work/main.pdf" "assets/pdf/$name.pdf"
+python3 bin/cv_links.py "$work/main.pdf" _data/cv_links.json
+pdftoppm -png -scale-to-x 1800 -scale-to-y -1 "$work/main.pdf" "$work/page"
+rm -f assets/img/cv/page-*.webp
+mkdir -p assets/img/cv
+n=0
+for page in "$work"/page-*.png; do
+  n=$((n + 1))
+  convert "$page" -quality 88 "assets/img/cv/page-$n.webp"
+done
+echo "assets/pdf/$name.pdf: $n pages"
+grep -qx "cv_pages: $n" _pages/cv.md || { echo "ERROR: set cv_pages to $n in _pages/cv.md, or shorten the CV" >&2; exit 1; }

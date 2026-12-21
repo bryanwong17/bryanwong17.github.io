@@ -7,13 +7,13 @@ first_name: Bryan
 middle_name:
 last_name: Wong
 contact_note: >
-  Feel free to reach out.
+  Feel free to reach out about research or collaboration.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Bryan Wong's Personal Website
+  Bryan Wong, Ph.D. candidate at KAIST and visiting researcher at A*STAR IAIC, works on trustworthy vision-language models and agents for medical image analysis.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: bryan wong, multimodal ai, computational pathology, medical ai, vision language models # add your own keywords or leave empty
+keywords: bryan wong, medical image analysis, medical ai, multimodal ai, vision-language models, ai agents, computational pathology # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -63,9 +63,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: https://bryanwong17.github.io/assets/img/bryan_profile_202509.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -143,12 +143,15 @@ newsletter:
 # -----------------------------------------------------------------------------
 
 collections:
+  publications:
+    output: true
+    permalink: /publications/:name/
   books:
     output: true
   news:
     defaults:
       layout: post
-    output: true
+    output: false
   projects:
     output: true
 
@@ -190,6 +193,7 @@ exclude:
   - Gemfile.lock
   - INSTALL.md
   - LICENSE
+  - main.tex
   - lighthouse_results/
   - package.json
   - package-lock.json
@@ -231,6 +235,11 @@ plugins:
 
 # Sitemap settings
 defaults:
+  - scope:
+      path: ""
+      type: publications
+    values:
+      layout: paper
   - scope:
       path: "assets"
     values:

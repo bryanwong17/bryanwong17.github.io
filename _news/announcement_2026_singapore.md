@@ -5,4 +5,4 @@ date: 2026-06-01
 inline: true
 ---
 
-Moving to begin my A\*STAR Research Attachment Programme (ARAP) in Singapore :singapore:!
+Moved to Singapore to start my research visit at A\*STAR IAIC :singapore:

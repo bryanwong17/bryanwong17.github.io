@@ -1,0 +1,14 @@
+{% comment %} Non-breaking spaces keep each name on one line. {% endcomment %}
+{% assign me = site.first_name | append: '&nbsp;' | append: site.last_name %}
+{% assign bold = me | prepend: '<strong>' | append: '</strong>' %}
+{% assign authors = include.paper.authors
+  | escape
+  | replace: ' ', '&nbsp;'
+  | replace: ',&nbsp;and&nbsp;', ', and '
+  | replace: ',&nbsp;', ', '
+  | replace: '&nbsp;and&nbsp;', ' and '
+  | replace: me, bold
+%}
+<p class="publication-authors">
+  {{ authors }}
+</p>

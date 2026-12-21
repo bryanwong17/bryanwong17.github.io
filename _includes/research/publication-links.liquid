@@ -1,0 +1,17 @@
+{% assign paper = include.paper %}
+{% assign title = paper.title | escape %}
+<div class="publication-links">
+  <a href="{{ paper.paperurl | relative_url }}" aria-label="Paper for {{ title }}">Paper {% include research/icon.liquid name='external' %}</a>
+  {% for link in paper.links %}
+    <a href="{{ link.url | relative_url }}" aria-label="{{ link.name }} for {{ title }}">
+      {{- link.name }}
+      {% include research/icon.liquid name='external' -%}
+    </a>
+  {% endfor %}
+  {% if paper.url != page.url %}
+    <a class="abstract" href="{{ paper.url | relative_url }}" aria-label="Details of {{ title }}">
+      {%- if paper.has_abstract == false %}Details{% else %}Abstract{% endif %}
+      {% include research/icon.liquid name='right' -%}
+    </a>
+  {% endif %}
+</div>

@@ -1,0 +1,8 @@
+{% assign paper = include.paper %}
+{% include research/publication-authors.liquid paper=paper %}
+<p class="publication-venue">
+  {{ paper.venue }}
+  {% if paper.venue_note %}
+    <span class="publication-note">{{ paper.venue_note }}</span>
+  {% endif %}
+</p>

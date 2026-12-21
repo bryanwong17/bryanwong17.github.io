@@ -1,0 +1,88 @@
+<!doctype html>
+{% assign name = site.first_name | append: ' ' | append: site.last_name %}
+{% assign s = site.data.socials %}
+{% assign description = page.summary | default: page.description | default: site.description | strip %}
+<html lang="en" id="top" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {% if page.url == '/' %}{{ name }}{% else %}{{ page.title | escape }} - {{ name }}{% endif %}
+    </title>
+    <meta name="description" content="{{ description | escape }}">
+    <meta name="author" content="{{ name }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ name }}">
+    <meta property="og:title" content="{% if page.url == '/' %}{{ name }}{% else %}{{ page.title | escape }}{% endif %}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ site.og_image }}">
+    <meta name="twitter:card" content="summary">
+    {% if page.url == '/' %}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": {{ name | jsonify }},
+          "url": {{ site.url | jsonify }},
+          "image": {{ site.og_image | jsonify }},
+          "sameAs": [
+            "https://scholar.google.com/citations?user={{ s.scholar_userid }}",
+            "https://github.com/{{ s.github_username }}",
+            "https://www.linkedin.com/in/{{ s.linkedin_username }}"
+          ]
+        }
+      </script>
+    {% endif %}
+    <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="preload" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script>
+      try {
+        if (localStorage.getItem('site-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="identity" href="{{ '/' | relative_url }}" aria-label="{{ name }} home">
+        <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="58" height="36">
+        {% unless page.url == '/' -%}
+          <span>{{ name }}</span>
+        {%- endunless %}
+      </a>
+      <nav aria-label="Main">
+        {% for item in site.data.navigation %}
+          <a
+            href="{{ item.url | relative_url }}"
+            {% if item.url == page.url %}
+              aria-current="page"
+            {% elsif page.collection == 'publications' and item.url == '/publications/' %}
+              aria-current="true"
+            {% endif %}
+          >
+            {{- item.title -}}
+          </a>
+        {% endfor %}
+        <button id="theme" type="button" aria-label="Dark mode" hidden>
+          {% include research/icon.liquid name='moon' -%}
+          {%- include research/icon.liquid name='sun' %}
+        </button>
+      </nav>
+    </header>
+    <main id="main">
+      {{ content }}
+    </main>
+    <footer class="end">
+      <span
+        >© {{ site.time | date: '%Y' }}
+        {{ name -}}
+      </span>
+      <a href="#top">Back to top {% include research/icon.liquid name='up' %}</a>
+    </footer>
+    {% if page.url == '/' or page.collection == 'publications' %}{% include research/figure-viewer.liquid %}{% endif %}
+    <script src="{{ '/assets/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  </body>
+</html>

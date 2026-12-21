@@ -1,22 +1,22 @@
 ---
-layout: page
-permalink: /publications/
+layout: research
 title: Publications
-description: List of publications in chronological order. (*) denotes equal contributions.
-nav: true
-nav_order: 2
+description: Conference papers, journal articles and preprints by Bryan Wong.
+permalink: /publications/
 ---
 
-<!-- _pages/publications.md -->
-
-<!-- Bibsearch Feature -->
-
-{% include bib_search.liquid %}
-
-<p>Full list is also available on my Google Scholar profile: <a href="https://scholar.google.com/citations?user=4RmNmQcAAAAJ" target="_blank" rel="noopener noreferrer">View Google Scholar</a></p>
-
-<div class="publications">
-
-{% bibliography --group_by year --group_order descending %}
-
+<div class="section-heading page-heading">
+  <h1>{{ page.title }}</h1>
+  <a class="direction" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar {% include research/icon.liquid name='external' %}</a>
 </div>
+{% assign years = site.publications | sort: 'date' | reverse | group_by_exp: 'paper', "paper.date | date: '%Y'" %}
+{% for year in years %}
+<section class="catalogue by-year">
+  <h2>{{ year.name }}</h2>
+  <div>
+    {% for paper in year.items %}
+      {% include research/publication-card.liquid paper=paper %}
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

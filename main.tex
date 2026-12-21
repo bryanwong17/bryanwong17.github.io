@@ -1,0 +1,168 @@
+% Curriculum vitae of Bryan Wong. Compiles with pdfLaTeX (also on Overleaf).
+\documentclass[letterpaper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[top=0.5in, bottom=0.55in, left=0.7in, right=0.7in]{geometry}
+\usepackage{XCharter}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\definecolor{accent}{HTML}{244FC9} % same blue as the website
+\definecolor{muted}{HTML}{555B66}
+\usepackage[colorlinks=true, allcolors=accent, pdftitle={Bryan Wong - Curriculum Vitae}, pdfauthor={Bryan Wong}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\setlength{\parindent}{0pt}
+\raggedright
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\footskip}{15pt}
+\fancyfoot[R]{\footnotesize\color{muted}Bryan Wong \textperiodcentered\ \thepage/\pageref*{LastPage}}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[{\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{8.5pt}{3.5pt}
+\setlist[itemize]{leftmargin=1.15em, itemsep=1.5pt, topsep=2pt, parsep=0pt, partopsep=0pt, label={\small\textbullet}}
+
+% \entry{title}{dates}{role or degree}{place}
+\newcommand{\entry}[4]{\textbf{#1}\hfill #2\\\textit{#3}\hfill\textit{#4}\par}
+\newcommand{\venue}[1]{\textbf{\textcolor{accent}{#1}}} % accepted papers
+\newcommand{\preprint}[1]{\textit{#1}}
+% one paper, never split across two pages
+\newcommand{\paper}[1]{\begin{minipage}[t]{\linewidth}\raggedright #1\strut\end{minipage}}
+\newcommand{\me}[1]{\textbf{#1}}
+\newcommand{\publink}[2]{\href{#1}{\textcolor{muted}{[#2]}}} % grey, so the venue stands out
+\newcommand{\award}[2]{\item #1\hfill #2}
+
+\begin{document}
+\begin{center}
+  {\fontsize{25}{28}\selectfont\bfseries Bryan Wong}\\[5pt]
+  \small
+  \faEnvelope~\href{mailto:bryan.wong@kaist.ac.kr}{bryan.wong@kaist.ac.kr}\quad
+  \faGlobe~\href{https://bryanwong17.github.io}{bryanwong17.github.io}\quad
+  \faGraduationCap~\href{https://scholar.google.com/citations?user=4RmNmQcAAAAJ}{Google Scholar}\quad
+  \faGithub~\href{https://github.com/bryanwong17}{bryanwong17}\quad
+  \faLinkedin~\href{https://www.linkedin.com/in/bryanwongg}{bryanwongg}
+\end{center}
+
+\section{Summary}
+Ph.D. candidate in Data Science at KAIST and visiting Ph.D. researcher at A*STAR IAIC, working on \textbf{trustworthy vision-language models and agents for medical image analysis}. Currently developing \textbf{self-improving agents} that learn from their own experience to make more reliable decisions.
+
+\section{Education}
+\entry{Korea Advanced Institute of Science and Technology (KAIST)}{Aug. 2023 -- Aug. 2027 (expected)}{Ph.D. in Data Science, Graduate School of Data Science (GPA: 4.02/4.3)}{Daejeon, South Korea}
+\vspace{4pt}
+\entry{Korea Advanced Institute of Science and Technology (KAIST)}{Aug. 2021 -- Aug. 2023}{M.S. in Data Science, Graduate School of Data Science (GPA: 3.98/4.3)}{Daejeon, South Korea}
+\vspace{4pt}
+\entry{National Taiwan University of Science and Technology (NTUST)}{Sep. 2018 -- June 2021}{B.S. in Computer Science, completed in three years (GPA: 3.87/4.3)}{Taipei, Taiwan}
+
+\section{Research Experience}
+\entry{A*STAR Institute of Advanced Intelligence and Computing (IAIC)}{June 2026 -- Present}{Visiting Ph.D. Researcher, supervised by \href{https://alex-xun-xu.github.io/}{Dr. Xun Xu} and \href{https://hzfu.github.io/}{Dr. Huazhu Fu}}{Singapore}
+\begin{itemize}
+  \item Developed \textbf{BayesPath}, a training-free agent that uses Bayesian reasoning to diagnose gigapixel pathology images, giving more weight to observations that are more reliable. Reached 58.6\% average accuracy on five benchmark tasks, compared with 34.1\% for the next best training-free agent.
+  \item Proposed \textbf{BEACON}, a plug-and-play agent that picks the image regions expected to reduce diagnostic uncertainty the most. Achieved the best overall results among training-free agents and cut API cost by over 44\% with GPT-5.
+\end{itemize}
+\vspace{4pt}
+\entry{Artificial Intelligence \& Knowledge Innovation (AIKI) Lab, KAIST}{Aug. 2023 -- May 2026}{Graduate Research Assistant, advised by \href{http://kirc.kaist.ac.kr/people_director.html}{Prof. Mun Yong Yi}}{Daejeon, South Korea}
+\begin{itemize}
+  \item Designed \textbf{HiVE-MIL} (NeurIPS 2025), which adapts vision-language foundation models through hierarchical image-text alignment and modeling. Improved macro F1 by up to 4.1\% over prior work in 16-shot settings.
+  \item Developed \textbf{MicroMIL} (MICCAI 2025), the first weakly supervised multiple instance learning framework for conventional microscopes. It links representative images in a graph without needing their positions.
+  \item Introduced \textbf{PreMix}, which combines self-supervised pre-training on unlabeled pathology images with feature mixing. Improved average F1 by 4.7\% over the HIPT baseline across datasets and training sizes.
+  \item Led a study of feature extractors for gigapixel images (IEEE ISBI 2025), which found that a robust self-supervised training method matters more than pre-training on data from the same domain.
+\end{itemize}
+
+\section{Industry Experience}
+\entry{Commerce Connector by PriceSpider}{Oct. 2020 -- Aug. 2021}{Data Engineer Intern\textup{ \publink{https://bryanwong17.github.io/assets/pdf/certificates/commerce-connector-internship.pdf}{Certificate}}}{Taipei, Taiwan}
+\begin{itemize}
+  \item Built web crawling pipelines with the data engineering team to compare product prices online and in stores.
+  \item Moved crawlers to an enterprise-scale environment and built structured data feeds with AWS EC2, Lambda and S3.
+\end{itemize}
+\vspace{4pt}
+\entry{Aurora Tech}{July 2020 -- Sep. 2020}{Back End Engineer Intern\textup{ \publink{https://drive.google.com/file/d/16yLQyCQfG8dXCYEJ3ynhB1jWTnirUPc_/view?usp=sharing}{Certificate}}}{Taipei, Taiwan}
+\begin{itemize}
+  \item Built RESTful APIs in Go and integrated game providers, covering authentication, payments and settlement.
+\end{itemize}
+
+\section{Technical Skills}
+\textbf{Research:} multimodal learning, vision-language models, AI agents, self-improving agents\\[1.5pt]
+\textbf{Programming:} Python, Go, R, C++\\[1.5pt]
+\textbf{Frameworks and tools:} PyTorch, Lightning, Hugging Face Transformers, PyTorch Geometric, DGL, OpenSlide, AWS, Git
+
+\small
+\section{Selected Publications}
+\begin{enumerate}[leftmargin=1.7em, itemsep=2.5pt, topsep=2pt, parsep=0pt, label=\arabic*.]
+  \item \paper{\textbf{BayesPath: Reliability-Aware Bayesian Reasoning for Whole-Slide Pathology Agents}\\
+    \me{Bryan Wong}, Xun Xu, Jongwoo Kim, Huazhu Fu, Nancy F. Chen, and Mun Yong Yi\\
+    \preprint{arXiv preprint, 2026} \publink{https://arxiv.org/abs/2611.33935}{Paper} \publink{https://github.com/bryanwong17/BayesPath}{Code}\\
+    BayesPath is an agent that uses Bayesian reasoning to decide where to look, what to trust, and when to stop.}
+  \item \paper{\textbf{Beyond Relevance: Bayesian Evidence Acquisition for Agentic Whole-Slide Image Reasoning}\\
+    \me{Bryan Wong}, Xun Xu, Huazhu Fu, Nancy F. Chen, and Mun Yong Yi\\
+    \preprint{arXiv preprint, 2026} \publink{https://arxiv.org/abs/2608.05757}{Paper} \publink{https://github.com/bryanwong17/BEACON}{Code}\\
+    BEACON is an agent that examines the most informative image regions first, reducing uncertainty in fewer steps at lower API cost.}
+  \item \paper{\textbf{Few-Shot Learning from Gigapixel Images via Hierarchical Vision-Language Alignment and Modeling}\\
+    \me{Bryan Wong*}, Jongwoo Kim*, Huazhu Fu, and Mun Yong Yi\\
+    \venue{NeurIPS 2025} \publink{https://papers.nips.cc/paper_files/paper/2025/hash/675dc71676eb3bec5326824365a9bac2-Abstract-Conference.html}{Paper} \publink{https://github.com/bryanwong17/HiVE-MIL}{Code} \publink{https://neurips.cc/virtual/2025/loc/san-diego/poster/117369}{Poster \& video}\\
+    HiVE-MIL adapts vision-language foundation models to few-shot classification through hierarchical image-text alignment and modeling across magnifications.}
+  \item \paper{\textbf{MicroMIL: Graph-Based Multiple Instance Learning for Context-Aware Diagnosis with Microscopic Images}\\
+    Jongwoo Kim*, \me{Bryan Wong*}, Huazhu Fu, Willmer Rafell Quiñones Robles, Young Sin Ko, and Mun Yong Yi\\
+    \venue{MICCAI 2025} \publink{https://papers.miccai.org/miccai-2025/0566-Paper0707.html}{Paper} \publink{https://github.com/bryanwong17/MicroMIL}{Code} \publink{https://bryanwong17.github.io/assets/pdf/MICCAI2025-0707-Poster.pdf}{Poster}\\
+    MicroMIL is the first weakly supervised multiple instance learning framework for conventional microscopes, linking representative images in a graph.}
+\end{enumerate}
+
+\section{Additional Publications}
+\begin{enumerate}[leftmargin=1.7em, itemsep=2.5pt, topsep=2pt, parsep=0pt, label=\arabic*., start=5]
+  \item \paper{\textbf{Reasoning Trace Divergence: An Empirical Signal for Trustworthy Black-Box MLLMs in Histopathology Classification}\\
+    Anastasiia Kazmina, Constantin Venhoff, \me{Bryan Wong}, Sungrae Hong, Yutong Xie, and Mun Yong Yi\\
+    \venue{MICCAI 2026} \publink{https://papers.miccai.org/miccai-2026/0865-Paper6450.html}{Paper} \publink{https://github.com/anastlibr99/reasoning-trace-divergence-blackbox-mllms-histopath}{Code}}
+  \item \paper{\textbf{Not All Options Are Created Equal: Textual Option Weighting for Token-Efficient LLM-Based Knowledge Tracing}\\
+    Jongwoo Kim*, SeongYeub Chu*, \me{Bryan Wong}, and Mun Yong Yi\\
+    \venue{EMNLP 2025 Findings} \publink{https://aclanthology.org/2025.findings-emnlp.874/}{Paper} \publink{https://github.com/kimjongwoo-cell/LOKT_model}{Code} \publink{https://bryanwong17.github.io/assets/pdf/EMNLP_2025_Find-2887_Poster.pdf}{Poster}}
+  \item \paper{\textbf{Leveraging Multi-Facet Paths for Heterogeneous Graph Representation Learning}\\
+    Jongwoo Kim, SeongYeub Chu, Hyeongmin Park, \me{Bryan Wong}, Keejun Han, and Mun Yong Yi\\
+    \venue{CIKM 2025} \publink{https://doi.org/10.1145/3746252.3761099}{Paper} \publink{https://github.com/kimjongwoo-cell/MF2Vec}{Code}}
+  \item \paper{\textbf{Rationale Behind Essay Scores: Enhancing S-LLM's Multi-Trait Essay Scoring with Rationale Generated by LLMs}\\
+    SeongYeub Chu*, Jongwoo Kim*, \me{Bryan Wong}, and Mun Yong Yi\\
+    \venue{NAACL 2025 Findings} \publink{https://aclanthology.org/2025.findings-naacl.322/}{Paper} \publink{https://github.com/BBeeChu/RMTS}{Code} \publink{https://bryanwong17.github.io/assets/pdf/2024_NAACL_Poster.pdf}{Poster}}
+  \item \paper{\textbf{Rethinking Pre-Trained Feature Extractor Selection in Multiple Instance Learning for Whole Slide Image Classification}\\
+    \me{Bryan Wong}, Sungrae Hong, and Mun Yong Yi\\
+    \venue{IEEE ISBI 2025} \publink{https://doi.org/10.1109/ISBI60581.2025.10981015}{Paper} \publink{https://github.com/bryanwong17/MIL-Feature-Extractor-Selection}{Code} \publink{https://bryanwong17.github.io/assets/pdf/ISBI_2025_Poster_Rethinking_MIL_Feature_Extractor_Selection.pdf}{Poster}}
+  \item \paper{\textbf{Towards Classifying Histopathological Microscope Images as Time Series Data}\\
+    Sungrae Hong, Hyeongmin Park, Young Sin Ko, Sol Lee, \me{Bryan Wong}, and Mun Yong Yi\\
+    \venue{IEEE ISBI 2025} \publink{https://doi.org/10.1109/ISBI60581.2025.10981309}{Paper} \publink{https://bryanwong17.github.io/assets/pdf/ISBI_2025_Timeseries_MIL.pdf}{Poster}}
+  \item \paper{\textbf{Leveraging Spatial Context for Positive Pair Sampling in Histopathology Image Representation Learning}\\
+    Willmer Rafell Quiñones Robles, Sakonporn Noree, Jongwoo Kim, Young Sin Ko, \me{Bryan Wong}, and Mun Yong Yi\\
+    \preprint{arXiv preprint, 2025} \publink{https://arxiv.org/abs/2503.05170}{Paper}}
+  \item \paper{\textbf{PreMix: Label-Efficient Multiple Instance Learning via Non-Contrastive Pre-Training and Feature Mixing}\\
+    \me{Bryan Wong} and Mun Yong Yi\\
+    \preprint{arXiv preprint, 2024} \publink{https://arxiv.org/abs/2408.01162}{Paper} \publink{https://github.com/bryanwong17/PreMix}{Code}}
+  \item \paper{\textbf{A Predicted-Loss Based Active Learning Approach for Robust Cancer Pathology Image Analysis in the Workplace}\\
+    Mujin Kim, Willmer Rafell Quiñones Robles, Young Sin Ko, \me{Bryan Wong}, Sol Lee, and Mun Yong Yi\\
+    \venue{BMC Medical Imaging, 2024} \publink{https://link.springer.com/article/10.1186/s12880-023-01170-8}{Paper}}
+  \item \paper{\textbf{Analyzing Gender Pay Gap in STEM Fields by Life Trajectory}\\
+    Wenchao Dong, \me{Bryan Wong}, Hasnain Irshad Bhatti, Lanu Kim, and Meeyoung Cha\\
+    \venue{IC2S2 and KCC 2022} \publink{https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113417}{Paper} \publink{https://bryanwong17.github.io/assets/pdf/IC2S2_poster_24_36.pdf}{Poster}}
+\end{enumerate}
+
+\section{Fellowships and Awards}
+\begin{itemize}
+  \award{\textbf{\href{https://www.a-star.edu.sg/scholarships/home/international-awards/astar-research-attachment-programme-arap}{A*STAR Research Attachment Programme (ARAP)}}, fellowship for visiting Ph.D. research}{June 2026 -- Aug. 2027}
+  \award{\textbf{KAIST International Graduate Scholarship}, full funding for M.S. and Ph.D. studies \publink{https://bryanwong17.github.io/assets/pdf/certificates/kaist-scholarship.pdf}{Certificate}}{Aug. 2021 -- Aug. 2027}
+  \award{\textbf{Outstanding Award (Best Runner-up)}, KAIST Data Science, for research performance in 2025}{Jan. 2026}
+  \award{\textbf{Daewoong Foundation Global Scholarship}, for outstanding international students \publink{https://drive.google.com/file/d/1zsPwtRc42Dkij0Q80HWOCxrO9huBhIRw/view?usp=sharing}{Certificate}}{Nov. 2025 -- Feb. 2026}
+  \award{\textbf{ICATI Jakarta Scholarship Award}, for outstanding academic performance \publink{https://drive.google.com/file/d/17-mSm_GpoTU0Ul1ugvvTfLheTfZfxmGE/view?usp=sharing}{Certificate}}{Feb. 2021}
+  \award{\textbf{Minister's Award}, Overseas Community Affairs Council, Taiwan \publink{https://drive.google.com/file/d/17-WNReN6bHLmsfBMKLGJobR8JR0xOrwH/view?usp=sharing}{Certificate}}{Dec. 2020}
+\end{itemize}
+
+\section{Service and Activities}
+\begin{itemize}
+  \item \textbf{Reviewer:} MICCAI, CVPR
+  \item \textbf{Student volunteer:} MICCAI 2025
+  \item \textbf{Summer school:} Oxford Machine Learning Summer School (OxML) 2024 \publink{https://drive.google.com/file/d/1N0IwPO7o-_JIrnw5cgr3BnEvZ23F17Zp/view?usp=sharing}{Certificate}
+  \item \textbf{Teaching:} volunteer teacher of English and STEAM, Chishang Junior High School, Taiwan, 2020
+\end{itemize}
+\end{document}

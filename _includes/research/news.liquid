@@ -1,0 +1,9 @@
+{% assign items = site.news | sort: 'date' | reverse %}
+<ul class="rows">
+  {% for item in items limit: include.limit %}
+    <li>
+      <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b %Y' }}</time>
+      <div>{{ item.content | markdownify }}</div>
+    </li>
+  {% endfor %}
+</ul>

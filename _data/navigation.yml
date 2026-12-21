@@ -1,0 +1,11 @@
+# Tabs in the header, in this order.
+- title: About
+  url: /
+- title: Publications
+  url: /publications/
+- title: News
+  url: /news/
+- title: Code
+  url: /repositories/
+- title: CV
+  url: /cv/

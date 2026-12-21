@@ -1,7 +1,5 @@
-github_users:
-  - bryanwong17
-
 project_repos:
+  - bryanwong17/BayesPath
   - bryanwong17/BEACON
   - bryanwong17/HiVE-MIL
   - bryanwong17/MicroMIL

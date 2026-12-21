@@ -1,0 +1,50 @@
+---
+layout: research
+---
+{% assign name = site.first_name | append: ' ' | append: site.last_name %}
+{% assign s = site.data.socials %}
+<section class="intro" aria-labelledby="name">
+  <h1 id="name">{{ name }}</h1>
+  <img
+    class="portrait"
+    src="{{ page.portrait | prepend: '/assets/img/' | relative_url }}"
+    width="600"
+    height="600"
+    alt="Portrait of {{ name }}"
+  >
+  <div class="bio">
+    {{ content }}
+    <nav class="contact" aria-label="Contact and profiles">
+      <a href="mailto:{{ s.email | encode_email }}">{% include research/icon.liquid name='mail' %} Email</a>
+      <a href="https://scholar.google.com/citations?user={{ s.scholar_userid }}">{% include research/icon.liquid name='scholar' %} Google Scholar</a>
+      <a href="https://github.com/{{ s.github_username }}">{% include research/icon.liquid name='github' %} GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ s.linkedin_username }}">{% include research/icon.liquid name='linkedin' %} LinkedIn</a>
+    </nav>
+  </div>
+</section>
+
+<section class="background" aria-labelledby="background">
+  <h2 id="background">Background</h2>
+  <div>{{ page.background | markdownify }}</div>
+</section>
+
+<section class="background" aria-labelledby="news">
+  <h2 id="news">News</h2>
+  <div>
+    {% include research/news.liquid limit=page.news_limit %}
+    <p class="more">
+      <a class="direction" href="{{ '/news/' | relative_url }}">All news {% include research/icon.liquid name='right' %}</a>
+    </p>
+  </div>
+</section>
+
+<section class="selected" aria-labelledby="selected-publications">
+  <div class="section-heading">
+    <h2 id="selected-publications">Selected publications</h2>
+    <a class="direction" href="{{ '/publications/' | relative_url }}">All publications {% include research/icon.liquid name='right' %}</a>
+  </div>
+  {% assign selected = site.publications | where_exp: 'paper', 'paper.selected_order != nil' | sort: 'selected_order' %}
+  {% for paper in selected %}
+    {% include research/publication-card.liquid paper=paper %}
+  {% endfor %}
+</section>

@@ -1,35 +1,16 @@
 ---
-layout: about
+layout: research-home
 title: About
 permalink: /
-subtitle: Visiting Ph.D. Researcher @ A*STAR IAIC | Ph.D. Candidate @ KAIST
+portrait: bryan_profile_202509.jpg
+news_limit: 4
 
-profile:
-  align: right
-  image: bryan_profile_202509.jpg
-  image_circular: false # crops the image to make it circular
-  # more_info: >
-  #   <p>555 your office number</p>
-  #   <p>123 your address street</p>
-  #   <p>Your City, State 12345</p>
+background: |
+  I completed my M.S. in Data Science at KAIST in 2023. Before that, I received my B.S. in Computer Science from [NTUST](https://www.ntust.edu.tw/?Lang=en) in Taiwan, graduating a year early. I’ve also interned as a data engineer at Commerce Connector by PriceSpider and as a back end engineer at Aurora Tech.
 
-selected_papers: false # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
-
-announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: # leave blank to include all the news in the `_news` folder
-
-
-# latest_posts:
-#   enabled: true
-#   scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-#   limit: 3 # leave blank to include all the blog posts
+  I am grateful to be a recipient of the [A\*STAR Research Attachment Programme (ARAP)](https://www.a-star.edu.sg/scholarships/home/international-awards/astar-research-attachment-programme-arap) fellowship (June 2026 – Aug. 2027), which supports my time at A\*STAR IAIC, and the KAIST International Graduate Scholarship (Aug. 2021 – Aug. 2027), which fully funds my M.S. and Ph.D. studies.
 ---
 
-I am a Ph.D. candidate at the [Graduate School of Data Science (GSDS), KAIST](https://gsds.kaist.ac.kr/), advised by [Prof. Mun Yong Yi](http://kirc.kaist.ac.kr/people_director.html), and a Visiting Ph.D. Researcher at the [Institute of Advanced Intelligence and Computing (IAIC), A*STAR](https://www.a-star.edu.sg/iaic), supervised by [Dr. Xun Xu](https://alex-xun-xu.github.io/) and [Dr. Huazhu Fu](https://hzfu.github.io/).
+I am a Ph.D. candidate in Data Science at [KAIST](https://gsds.kaist.ac.kr/), advised by [Prof.&nbsp;Mun&nbsp;Yong&nbsp;Yi](http://kirc.kaist.ac.kr/people_director.html), and a visiting Ph.D. researcher at [A\*STAR&nbsp;IAIC](https://www.a-star.edu.sg/iaic) in Singapore, supervised by [Dr.&nbsp;Xun&nbsp;Xu](https://alex-xun-xu.github.io/) and [Dr.&nbsp;Huazhu&nbsp;Fu](https://hzfu.github.io/).
 
-I am grateful to be a recipient of the [A\*STAR Research Attachment Programme (ARAP)](https://www.a-star.edu.sg/scholarships/home/international-awards/astar-research-attachment-programme-arap) fellowship (June 2026 – Aug 2027), which supports my time at A\*STAR IAIC.
-
-My research builds multimodal and agentic AI systems that reason over gigapixel-scale images, with applications in medical diagnosis, visual question answering, and evidence grounding.
+My research focuses on **trustworthy vision-language models and agents for medical image analysis**. Recently, I have been working on **self-improving agents** that learn from their own experience to make more reliable decisions.

@@ -1,0 +1,14 @@
+{% assign figure = include.paper.figure | prepend: '/assets/img/publication_preview/' %}
+<a
+  class="paper-figure"
+  href="{{ figure | append: '-1400.webp' | relative_url }}"
+  aria-label="Enlarge the {{ include.paper.short }} figure"
+  data-caption="{{ include.paper.short }}"
+>
+  <img
+    src="{{ figure | append: include.size | append: '.webp' | relative_url }}"
+    loading="lazy"
+    alt="{{ include.paper.figure_alt | escape }}"
+  >
+  {% include research/icon.liquid name='expand' %}
+</a>

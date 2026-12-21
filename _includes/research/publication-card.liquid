@@ -1,0 +1,18 @@
+{% assign paper = include.paper %}
+<article class="entry feature">
+  {% include research/paper-figure.liquid paper=paper size='-800' %}
+  <div>
+    <p class="publication-venue">
+      {{ paper.venue }}
+      {% if paper.venue_note %}
+        <span class="publication-note">{{ paper.venue_note }}</span>
+      {% endif %}
+    </p>
+    <h3>
+      <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>
+    </h3>
+    {% include research/publication-authors.liquid paper=paper %}
+    <p class="summary">{{ paper.summary | escape }}</p>
+    {% include research/publication-links.liquid paper=paper %}
+  </div>
+</article>

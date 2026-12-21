@@ -5,4 +5,4 @@ date: 2021-06-01
 inline: true
 ---
 
-Graduated one year early with a B.S. in Computer Science from [NTUST](https://www.ntust.edu.tw/?Lang=en)! :taiwan:
+Graduated one year early with a B.S. in Computer Science from [NTUST](https://www.ntust.edu.tw/?Lang=en) :taiwan:

@@ -5,4 +5,4 @@ date: 2025-08-15
 inline: true
 ---
 
-One paper ([LOKT](https://arxiv.org/abs/2410.12872v2)) has been accepted at [EMNLP Findings 2025](https://2025.emnlp.org/)!
+One paper ([LOKT](https://aclanthology.org/2025.findings-emnlp.874/)) has been accepted at [EMNLP 2025 Findings](https://2025.emnlp.org/).
