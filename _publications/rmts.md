@@ -12,6 +12,8 @@ links:
   - name: Poster
     url: /assets/pdf/2024_NAACL_Poster.pdf
 figure: pub_rmts_thumb
+figure_width: 1505
+figure_height: 1019
 figure_alt: "Overview of RMTS"
 bibtex: |
   @inproceedings{chu2025rmts,

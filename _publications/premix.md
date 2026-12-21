@@ -11,6 +11,8 @@ links:
     url: https://github.com/bryanwong17/PreMix
 repo: bryanwong17/PreMix
 figure: pub_premix_thumb
+figure_width: 7443
+figure_height: 4383
 figure_alt: "Overview of PreMix"
 bibtex: |
   @article{wong2024premix,

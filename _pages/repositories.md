@@ -15,7 +15,7 @@ permalink: /repositories/
     {% assign paper = site.publications | where: 'repo', repo | first %}
     {% assign stats = site.data.github_stats.repos[repo] %}
     <article class="entry feature">
-      {% include research/paper-figure.liquid paper=paper size='-800' %}
+      {% include research/paper-figure.liquid paper=paper sizes='(max-width: 46rem) 90vw, 27rem' %}
       <div>
         <p class="publication-venue">{{ paper.venue }}</p>
         <h3><a href="https://github.com/{{ repo }}">{{ repo | split: '/' | last }}</a></h3>

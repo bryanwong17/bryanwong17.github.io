@@ -10,6 +10,8 @@ links:
   - name: Poster
     url: /assets/pdf/IC2S2_poster_24_36.pdf
 figure: pub_gpg_thumb
+figure_width: 1193
+figure_height: 801
 figure_alt: "Overview of the life trajectory analysis"
 has_abstract: false
 bibtex: |

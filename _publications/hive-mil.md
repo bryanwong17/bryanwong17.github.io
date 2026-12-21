@@ -15,6 +15,8 @@ links:
 selected_order: 3
 repo: bryanwong17/HiVE-MIL
 figure: pub_hivemil_thumb
+figure_width: 2117
+figure_height: 812
 figure_alt: "HiVE-MIL compared with earlier multiple instance learning methods"
 bibtex: |
   @inproceedings{wong2025hivemil,

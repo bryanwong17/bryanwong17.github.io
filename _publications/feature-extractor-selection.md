@@ -13,6 +13,8 @@ links:
     url: /assets/pdf/ISBI_2025_Poster_Rethinking_MIL_Feature_Extractor_Selection.pdf
 repo: bryanwong17/MIL-Feature-Extractor-Selection
 figure: pub_rethinkingmil_thumb
+figure_width: 3360
+figure_height: 1804
 figure_alt: "Overview of the feature extractor study"
 bibtex: |
   @inproceedings{wong2025rethinking,

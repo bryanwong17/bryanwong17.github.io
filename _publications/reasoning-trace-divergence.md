@@ -10,6 +10,8 @@ links:
   - name: Code
     url: https://github.com/anastlibr99/reasoning-trace-divergence-blackbox-mllms-histopath
 figure: pub_rtd_thumb
+figure_width: 1891
+figure_height: 808
 figure_alt: "Overview of Reasoning Trace Divergence"
 bibtex: |
   @inproceedings{kazmina2026rtd,

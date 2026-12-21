@@ -50,7 +50,7 @@ html {
   scroll-padding-top: 1rem;
 }
 body {
-  width: min(61.5rem, 88%);
+  width: min(70rem, 88%);
   margin: 0 auto;
   color: var(--text);
   font:
@@ -300,8 +300,8 @@ h3 a:hover,
 }
 .selected {
   padding: 2.65rem 0 1.2rem;
-  --column: clamp(11rem, 25vw, 15rem);
-  --gap: 1.75rem;
+  --column: clamp(13rem, 33vw, 27rem);
+  --gap: 2rem;
 }
 .selected .section-heading {
   margin-bottom: 0.35rem;
@@ -332,15 +332,13 @@ h3 a:hover,
   display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 1.75;
-  object-fit: contain;
   background: white;
   border: 1px solid var(--rule);
   border-radius: 0.4rem;
 }
 a.paper-figure {
   cursor: zoom-in;
-  padding: 0.2rem;
+  padding: 0.5rem;
 }
 .paper-logo {
   width: 60%;
@@ -351,16 +349,15 @@ a.paper-figure {
 }
 .paper-figure img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
 }
 .paper-figure .icon {
   position: absolute;
-  bottom: 0;
-  right: 0;
-  padding: 0.14rem;
-  width: 1rem;
-  height: 1rem;
+  bottom: 0.3rem;
+  right: 0.3rem;
+  padding: 0.2rem;
+  width: 1.4rem;
+  height: 1.4rem;
   background: #fffe;
   color: #484e5d;
   border-radius: 0.22rem;
@@ -376,8 +373,9 @@ html:has(.figure-viewer[open]) {
   overflow: hidden;
 }
 .figure-viewer {
-  width: min(58rem, 94vw);
-  max-height: 94dvh;
+  width: min(96rem, 96vw);
+  max-width: none;
+  max-height: 96dvh;
   padding: 0;
   border: 0;
   border-radius: 0.85rem;
@@ -414,16 +412,18 @@ html:has(.figure-viewer[open]) {
 }
 .figure-scroll {
   padding: 1rem;
-  max-height: 65dvh;
+  max-height: calc(96dvh - 4rem);
   background: white;
   overflow: auto;
 }
 .figure-scroll img {
   margin: auto;
-  max-height: calc(65dvh - 2rem);
+  width: 100%;
+  max-height: calc(96dvh - 6rem);
   object-fit: contain;
 }
 .figure-scroll.enlarged img {
+  width: max(180%, 75rem);
   max-height: none;
   max-width: none;
 }
@@ -538,13 +538,16 @@ html:has(.figure-viewer[open]) {
   padding-block: 0.15em;
 }
 
-/* Publications page: narrow year column, then figure and text */
+/* Publications page: year heading, then figure and text */
 .by-year {
-  --column: 5.5rem;
+  display: block;
+  --column: clamp(13rem, 33vw, 27rem);
+  --gap: 2rem;
+}
+.by-year h2 {
+  margin-bottom: 1.5rem;
 }
 .by-year .feature {
-  --column: clamp(11rem, 25vw, 15rem);
-  --gap: 1.75rem;
   padding: 0;
 }
 .publication-note {
@@ -553,10 +556,6 @@ html:has(.figure-viewer[open]) {
 .publication-venue .publication-note {
   margin-left: 0.5rem;
   font-weight: 400;
-}
-.feature .paper-figure {
-  aspect-ratio: 2;
-  padding: 0.35rem;
 }
 .feature .summary {
   font-size: 0.97rem;
@@ -642,13 +641,13 @@ figcaption {
 }
 
 /* Paper pages */
+/* the figure is wider than the text so its labels stay readable */
 .paper .paper-figure {
-  aspect-ratio: auto;
+  left: 50%;
+  width: min(70rem, 88vw);
   padding: 0.75rem;
   margin-top: 2rem;
-}
-.paper .paper-figure img {
-  height: auto;
+  translate: -50%;
 }
 .paper details {
   margin-top: 2rem;
@@ -678,6 +677,11 @@ figcaption {
 @media (max-width: 60rem) {
   body {
     width: 90%;
+  }
+  .paper .paper-figure {
+    left: 0;
+    width: 100%;
+    translate: none;
   }
   .intro {
     column-gap: 4%;
@@ -775,8 +779,11 @@ figcaption {
     margin: 2rem 0 3rem;
   }
   .feature {
-    gap: 1rem;
+    display: block;
     padding: 1.5rem 0;
+  }
+  .feature .paper-figure {
+    margin-bottom: 1rem;
   }
   .figure-scroll {
     padding: 0.5rem;
@@ -806,13 +813,6 @@ figcaption {
   }
   .rows li {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .feature {
-    display: block;
-    padding: 1.5rem 0;
-  }
-  .feature .paper-figure {
-    margin-bottom: 1rem;
   }
   .publication-links {
     gap: 0 1.25rem;

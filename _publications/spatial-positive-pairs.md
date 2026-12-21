@@ -7,6 +7,8 @@ venue: "Preprint 2025"
 summary: "We improve self-supervised learning by matching neighboring regions of a pathology image, instead of altered copies of one region."
 paperurl: https://arxiv.org/abs/2503.05170
 figure: pub_pospairsampling_thumb
+figure_width: 1251
+figure_height: 511
 figure_alt: "Overview of spatial positive pair sampling"
 bibtex: |
   @article{robles2025pospairs,

@@ -12,6 +12,8 @@ links:
 selected_order: 2
 repo: bryanwong17/BEACON
 figure: pub_beacon_thumb
+figure_width: 4001
+figure_height: 2067
 figure_alt: "Overview of BEACON: choosing image regions by how much they reduce uncertainty"
 bibtex: |
   @article{wong2026beacon,

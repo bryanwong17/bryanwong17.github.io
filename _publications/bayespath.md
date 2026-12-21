@@ -12,6 +12,8 @@ links:
 selected_order: 1
 repo: bryanwong17/BayesPath
 figure: pub_bayespath_thumb
+figure_width: 2469
+figure_height: 833
 figure_alt: "Overview of BayesPath compared with existing pathology agents"
 bibtex: |
   @article{wong2026bayespath,

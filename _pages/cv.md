@@ -8,7 +8,7 @@ cv_updated: December 2026
 cv_pages: 2
 ---
 
-{% assign pdf = page.cv_pdf | prepend: '/assets/pdf/' | relative_url %}
+{% assign pdf = page.cv_pdf | prepend: '/assets/pdf/' | relative_url | bust_file_cache %}
 
 <div class="section-heading page-heading">
   <h1>Curriculum vitae</h1>
@@ -20,7 +20,7 @@ cv_pages: 2
     {% assign i = n | minus: 1 %}
     <figure>
       <div class="cv-page">
-        <img src="{{ '/assets/img/cv/page-' | append: n | append: '.webp' | relative_url }}" alt="CV page {{ n }}. Download the PDF above for selectable text." width="1800" height="2330" loading="lazy">
+        <img src="{{ '/assets/img/cv/page-' | append: n | append: '.webp' | relative_url | bust_file_cache }}" alt="CV page {{ n }}. Download the PDF above for selectable text." width="1800" height="2330" loading="lazy">
         {% for link in site.data.cv_links[i] %}
           <a href="{{ link.url }}" target="_blank" rel="noopener" title="{{ link.url | remove: 'mailto:' | escape }}" aria-label="{{ link.text | escape }}: {{ link.url | remove: 'mailto:' | remove: 'https://' | remove: 'http://' | escape }}" style="left:{{ link.left }}%;top:{{ link.top }}%;width:{{ link.width }}%;height:{{ link.height }}%"></a>
         {% endfor %}

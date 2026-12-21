@@ -6,7 +6,7 @@ layout: research
   <h1>{{ page.title | escape }}</h1>
   {% include research/publication-meta.liquid paper=page %}
   {% include research/publication-links.liquid paper=page %}
-  {% include research/paper-figure.liquid paper=page size='-1400' %}
+  {% include research/paper-figure.liquid paper=page sizes='(max-width: 80rem) 90vw, 70rem' %}
   <h2>
     {% if page.has_abstract == false %}Summary{% else %}Abstract{% endif %}
   </h2>

@@ -13,6 +13,8 @@ links:
   - name: Poster
     url: /assets/pdf/EMNLP_2025_Find-2887_Poster.pdf
 figure: pub_lokt_thumb
+figure_width: 1445
+figure_height: 1056
 figure_alt: "Overview of LOKT"
 bibtex: |
   @inproceedings{kim2025lokt,

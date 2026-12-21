@@ -15,6 +15,8 @@ links:
 selected_order: 4
 repo: bryanwong17/MicroMIL
 figure: pub_micromil_thumb
+figure_width: 2049
+figure_height: 731
 figure_alt: "Slide scanner images compared with light microscope images"
 bibtex: |
   @inproceedings{kim2025micromil,

@@ -10,6 +10,8 @@ links:
   - name: Poster
     url: /assets/pdf/ISBI_2025_Timeseries_MIL.pdf
 figure: pub_timeseriesmil_thumb
+figure_width: 1481
+figure_height: 533
 figure_alt: "Overview of the time series method"
 bibtex: |
   @inproceedings{hong2025timeseriesmil,

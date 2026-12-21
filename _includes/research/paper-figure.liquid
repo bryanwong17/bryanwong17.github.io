@@ -1,12 +1,16 @@
-{% assign figure = include.paper.figure | prepend: '/assets/img/publication_preview/' %}
+{% assign figure = include.paper.figure | prepend: '/assets/img/publication_preview/' | relative_url %}
 <a
   class="paper-figure"
-  href="{{ figure | append: '-1400.webp' | relative_url }}"
+  href="{{ figure }}.png"
   aria-label="Enlarge the {{ include.paper.short }} figure"
   data-caption="{{ include.paper.short }}"
 >
   <img
-    src="{{ figure | append: include.size | append: '.webp' | relative_url }}"
+    src="{{ figure }}-1400.webp"
+    srcset="{{ figure }}-800.webp 800w, {{ figure }}-1400.webp 1400w"
+    sizes="{{ include.sizes }}"
+    width="{{ include.paper.figure_width }}"
+    height="{{ include.paper.figure_height }}"
     loading="lazy"
     alt="{{ include.paper.figure_alt | escape }}"
   >

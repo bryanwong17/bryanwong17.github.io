@@ -11,7 +11,9 @@ links:
   - name: Code
     url: https://github.com/kimjongwoo-cell/MF2Vec
 figure: pub_mf2vec_thumb
-figure_alt: "Overview of MF2Vec"
+figure_width: 1515
+figure_height: 613
+figure_alt: "How the choice and length of meta-paths affect accuracy and running time in earlier methods"
 bibtex: |
   @inproceedings{kim2025mf2vec,
     title={Leveraging Multi-Facet Paths for Heterogeneous Graph Representation Learning},

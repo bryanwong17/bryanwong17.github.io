@@ -1,6 +1,6 @@
 {% assign paper = include.paper %}
 <article class="entry feature">
-  {% include research/paper-figure.liquid paper=paper size='-800' %}
+  {% include research/paper-figure.liquid paper=paper sizes='(max-width: 46rem) 90vw, 27rem' %}
   <div>
     <p class="publication-venue">
       {{ paper.venue }}
