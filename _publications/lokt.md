@@ -4,9 +4,9 @@ short: "LOKT"
 date: 2025-08-20
 authors: "Jongwoo Kim*, SeongYeub Chu*, Bryan Wong, and Mun Yong Yi"
 venue: "EMNLP 2025 Findings"
-venue_note: "Acceptance rate 17.4%"
 summary: "LOKT turns students’ answer choices into short text labels, so a large language model can predict their performance with fewer tokens."
 paperurl: https://aclanthology.org/2025.findings-emnlp.874/
+scholar: Wp0gIr-vW9MC # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/kimjongwoo-cell/LOKT_model

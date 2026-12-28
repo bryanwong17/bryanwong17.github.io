@@ -44,3 +44,47 @@
     if (event.target === viewer) viewer.close();
   });
 })();
+
+// GitHub stars: the page carries the counts from the last build, and the visitor's browser
+// refreshes them, keeping the result for an hour.
+(() => {
+  const items = [...document.querySelectorAll("[data-repo]")];
+  if (!items.length || !window.fetch) return;
+  const store = "paper-stats-v1";
+  const hour = 3600 * 1000;
+  let cache = {};
+  try {
+    cache = JSON.parse(localStorage.getItem(store)) || {};
+  } catch {}
+  const keyOf = (el) => "repo:" + el.dataset.repo;
+  const show = () =>
+    items.forEach((el) => {
+      const hit = cache[keyOf(el)];
+      if (!hit || !Number.isInteger(hit.n)) return;
+      el.querySelector(".n").textContent = hit.n.toLocaleString("en-US");
+      el.querySelector(".unit").textContent = hit.n === 1 ? el.dataset.one : el.dataset.many;
+      el.hidden = hit.n === 0;
+    });
+  show();
+  const stale = (key) => !cache[key] || Date.now() - cache[key].t > hour;
+  const save = (key, n) => Number.isInteger(n) && (cache[key] = { n, t: Date.now() });
+  const repos = [...new Set(items.map((el) => el.dataset.repo))].filter((r) => stale("repo:" + r));
+  if (!repos.length) return;
+  const json = (url) => fetch(url, { headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  // One search request covers every repository on the page (GitHub allows 60 plain requests an
+  // hour per network); fork:true keeps forked repositories in the results.
+  const jobs = [
+    json("https://api.github.com/search/repositories?per_page=100&q=" + repos.map((r) => "repo:" + r).join("+") + "+fork:true").then((d) =>
+      d.items.forEach((r) => {
+        const name = repos.find((x) => x.toLowerCase() === r.full_name.toLowerCase());
+        if (name) save("repo:" + name, r.stargazers_count);
+      })
+    ),
+  ];
+  Promise.allSettled(jobs).then(() => {
+    try {
+      localStorage.setItem(store, JSON.stringify(cache));
+    } catch {}
+    show();
+  });
+})();

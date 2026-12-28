@@ -17,13 +17,12 @@ permalink: /repositories/
     <article class="entry feature">
       {% include research/paper-figure.liquid paper=paper sizes='(max-width: 46rem) 90vw, 27rem' %}
       <div>
-        <p class="publication-venue">{{ paper.venue }}</p>
+        <p class="publication-venue"><span>{{ paper.venue }}</span> {% include research/paper-stats.liquid paper=paper repo=repo %}</p>
         <h3><a href="https://github.com/{{ repo }}">{{ repo | split: '/' | last }}</a></h3>
         <p class="summary">{{ paper.summary | escape }}</p>
         {% if stats %}
           <p class="repo-meta">
             <span>{{ stats.language | default: 'Python' | replace: 'Jupyter Notebook', 'Python' }}</span>
-            {% if stats.stargazers_count > 0 %}<span>{% include research/icon.liquid name='star' %} {{ stats.stargazers_count }} star{% if stats.stargazers_count > 1 %}s{% endif %}</span>{% endif %}
             {% if stats.license %}<span>{{ stats.license }}</span>{% endif %}
           </p>
         {% endif %}

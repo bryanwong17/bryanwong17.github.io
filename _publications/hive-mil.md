@@ -4,9 +4,9 @@ short: "HiVE-MIL"
 date: 2025-09-18
 authors: "Bryan Wong*, Jongwoo Kim*, Huazhu Fu, and Mun Yong Yi"
 venue: "NeurIPS 2025"
-venue_note: "Acceptance rate 24.5%"
 summary: "HiVE-MIL adapts vision-language foundation models to few-shot classification through hierarchical image-text alignment and modeling across magnifications."
 paperurl: https://papers.nips.cc/paper_files/paper/2025/hash/675dc71676eb3bec5326824365a9bac2-Abstract-Conference.html
+scholar: ZeXyd9-uunAC # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/bryanwong17/HiVE-MIL

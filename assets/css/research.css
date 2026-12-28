@@ -464,13 +464,56 @@ html:has(.figure-viewer[open]) {
   font-weight: 610;
   color: var(--ink);
 }
-.publication-note {
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-style: italic;
+/* Citation and star counts beside the venue */
+.publication-venue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
 }
-.publication-note + .publication-venue {
-  margin-top: 0.5rem;
+.paper-stats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.paper-stats .stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  padding: 0.04rem 0.55rem 0.04rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 1.55;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.paper-stats .stat[hidden] {
+  display: none;
+}
+.paper-stats .stat .icon {
+  width: 0.95em;
+  height: 0.95em;
+  color: var(--muted);
+}
+.paper-stats .icon-star {
+  fill: #e3a008;
+  stroke: #e3a008;
+  stroke-width: 1.5;
+}
+.paper-stats .stat:hover {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+.paper-stats .n {
+  font-weight: 620;
+  color: var(--ink);
 }
 .publication-links {
   margin-top: 0.68rem;
@@ -549,13 +592,6 @@ html:has(.figure-viewer[open]) {
 }
 .by-year .feature {
   padding: 0;
-}
-.publication-note {
-  white-space: nowrap;
-}
-.publication-venue .publication-note {
-  margin-left: 0.5rem;
-  font-weight: 400;
 }
 .feature .summary {
   font-size: 0.97rem;

@@ -6,6 +6,7 @@ authors: "Bryan Wong, Xun Xu, Jongwoo Kim, Huazhu Fu, Nancy F. Chen, and Mun Yon
 venue: "Preprint 2026"
 summary: "BayesPath is an agent that uses Bayesian reasoning to decide where to look, what to trust, and when to stop."
 paperurl: https://arxiv.org/abs/2611.33935
+scholar: qUcmZB5y_30C # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/bryanwong17/BayesPath

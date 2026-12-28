@@ -3,10 +3,8 @@
   {% include research/paper-figure.liquid paper=paper sizes='(max-width: 46rem) 90vw, 27rem' %}
   <div>
     <p class="publication-venue">
-      {{ paper.venue }}
-      {% if paper.venue_note %}
-        <span class="publication-note">{{ paper.venue_note }}</span>
-      {% endif %}
+      <span>{{ paper.venue }}</span>
+      {% include research/paper-stats.liquid paper=paper %}
     </p>
     <h3>
       <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>

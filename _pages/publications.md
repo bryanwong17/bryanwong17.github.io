@@ -9,6 +9,7 @@ permalink: /publications/
   <h1>{{ page.title }}</h1>
   <a class="direction" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar {% include research/icon.liquid name='external' %}</a>
 </div>
+<p class="page-note">Citation counts from <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>, updated {{ site.data.scholar.updated | date: '%-d %B %Y' }}.</p>
 {% assign years = site.publications | sort: 'date' | reverse | group_by_exp: 'paper', "paper.date | date: '%Y'" %}
 {% for year in years %}
 <section class="catalogue by-year">

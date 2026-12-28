@@ -6,6 +6,7 @@ authors: "Bryan Wong, Xun Xu, Huazhu Fu, Nancy F. Chen, and Mun Yong Yi"
 venue: "Preprint 2026"
 summary: "BEACON is an agent that examines the most informative image regions first, reducing uncertainty in fewer steps at lower API cost."
 paperurl: https://arxiv.org/abs/2608.05757
+scholar: 7PzlFSSx8tAC # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/bryanwong17/BEACON
