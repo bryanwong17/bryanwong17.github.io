@@ -502,10 +502,10 @@ html:has(.figure-viewer[open]) {
   height: 0.95em;
   color: var(--muted);
 }
-.paper-stats .icon-star {
-  fill: #e3a008;
-  stroke: #e3a008;
-  stroke-width: 1.5;
+.paper-stats .icon-scholar {
+  width: 1.1em;
+  height: 1.1em;
+  stroke-width: 2;
 }
 .paper-stats .stat:hover {
   border-color: var(--blue);
