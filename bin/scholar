@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Refresh _data/scholar_citations.json from the Google Scholar profile in _data/socials.yml.
+
+Google Scholar blocks GitHub's servers, so the daily site build cannot always read it. Run this
+from your own computer (it needs only Python 3), then commit and push the file:
+
+    bin/scholar && git commit -am "Update citation counts" && git push
+"""
+import datetime, html, json, pathlib, re, sys, urllib.request
+
+root = pathlib.Path(__file__).resolve().parent.parent
+user = re.search(r"^scholar_userid:\s*(\S+)", (root / "_data/socials.yml").read_text(), re.M)[1]
+url = f"https://scholar.google.com/citations?user={user}&hl=en&pagesize=100&view_op=list_works&sortby=pubdate"
+request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"})
+page = urllib.request.urlopen(request, timeout=30).read().decode("utf-8", "replace")
+
+papers = {}
+for row in re.findall(r'<tr class="gsc_a_tr">(.*?)</tr>', page, re.S):
+    article = re.search(r'citation_for_view=[^:"]+:([^"&]+)"', row)
+    if not article:
+        continue
+    cited = re.search(r'<a href="([^"]*)" class="gsc_a_ac gs_ibl"[^>]*>(\d*)<', row)
+    count = int(cited[2] or 0) if cited else 0
+    link = html.unescape(cited[1]) if cited and "cites=" in cited[1] else None
+    papers[article[1]] = {"n": count, "url": link}
+if not papers:
+    sys.exit("No papers found: Google Scholar may have refused the request. Try again later.")
+
+shown = {m[1] for f in (root / "_publications").glob("*.md") for m in [re.search(r"^scholar:\s*(\S+)", f.read_text(), re.M)] if m}
+missing = shown - papers.keys()
+if missing:
+    print("Not on the Scholar profile:", ", ".join(sorted(missing)))
+data = {"updated": datetime.date.today().isoformat(), "source": "google-scholar", "papers": {k: v for k, v in papers.items() if k in shown}}
+(root / "_data/scholar_citations.json").write_text(json.dumps(data, indent=2) + "\n")
+print(f"Updated {len(data['papers'])} papers, {sum(v['n'] for v in data['papers'].values())} citations in total.")

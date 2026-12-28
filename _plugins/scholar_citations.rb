@@ -6,8 +6,9 @@ require "time"
 module Jekyll
   # Reads per-paper citation counts from the Google Scholar profile at build time (the site is
   # rebuilt daily) and exposes them as site.data.scholar. Google Scholar has no API and may refuse
-  # automated reads, so on failure the counts published by the previous build are reused, and
-  # failing that the seed in _data/scholar_citations.json. The result is also published as
+  # automated reads (it blocks GitHub's servers), so on failure the newer of the counts published by
+  # the previous build and the seed in _data/scholar_citations.json is used. Refresh the seed with
+  # bin/scholar from any computer that can open Google Scholar, then commit and push. The result is also published as
   # /assets/data/scholar-citations.json, which is what the next build falls back to.
   class ScholarCitationsGenerator < Generator
     priority :high
@@ -20,7 +21,7 @@ module Jekyll
       user = site.data.dig("socials", "scholar_userid")
       return unless user
 
-      data = cached || fetch_profile(user) || fetch_published(site) || seed(site)
+      data = cached || fetch_profile(user) || newest(fetch_published(site), seed(site))
       data["papers"] ||= {}
       # publish only the papers shown on this site
       shown = (site.collections["publications"]&.docs || []).map { |doc| doc.data["scholar"] }.compact
@@ -69,6 +70,12 @@ module Jekyll
       data["papers"].is_a?(Hash) && !data["papers"].empty? ? data.merge("source" => "previous build") : nil
     rescue StandardError
       nil
+    end
+
+    # the previous build's counts, or the seed when bin/scholar has refreshed it since
+    def newest(published, seeded)
+      return seeded unless published
+      published["updated"].to_s >= seeded["updated"].to_s ? published : seeded
     end
 
     def seed(site)
