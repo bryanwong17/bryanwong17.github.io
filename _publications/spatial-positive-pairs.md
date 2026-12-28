@@ -6,7 +6,6 @@ authors: "Willmer Rafell Quiñones Robles, Sakonporn Noree, Jongwoo Kim, Young S
 venue: "Preprint 2025"
 summary: "We improve self-supervised learning by matching neighboring regions of a pathology image, instead of altered copies of one region."
 paperurl: https://arxiv.org/abs/2503.05170
-scholar: KlAtU1dfN6UC # Google Scholar article id, for the citation count
 figure: pub_pospairsampling_thumb
 figure_width: 1251
 figure_height: 511

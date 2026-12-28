@@ -6,7 +6,6 @@ authors: "Sungrae Hong, Hyeongmin Park, Young Sin Ko, Sol Lee, Bryan Wong, and M
 venue: "IEEE ISBI 2025"
 summary: "We treat the microscope images of each case as a time series, so one model can handle any number of images."
 paperurl: https://doi.org/10.1109/ISBI60581.2025.10981309
-scholar: QIV2ME_5wuYC # Google Scholar article id, for the citation count
 links:
   - name: Poster
     url: /assets/pdf/ISBI_2025_Timeseries_MIL.pdf

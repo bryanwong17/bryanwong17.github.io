@@ -6,7 +6,6 @@ authors: "Jongwoo Kim, SeongYeub Chu, Hyeongmin Park, Bryan Wong, Keejun Han, an
 venue: "CIKM 2025"
 summary: "MF2Vec learns several aspects of each node from random paths in a graph, instead of relying on paths predefined by experts."
 paperurl: https://doi.org/10.1145/3746252.3761099
-scholar: mVmsd5A6BfQC # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/kimjongwoo-cell/MF2Vec

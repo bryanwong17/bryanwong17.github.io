@@ -6,7 +6,6 @@ authors: "SeongYeub Chu*, Jongwoo Kim*, Bryan Wong, and Mun Yong Yi"
 venue: "NAACL 2025 Findings"
 summary: "RMTS uses a large language model to write a rationale for each scoring trait, which helps a smaller model score essays more accurately."
 paperurl: https://aclanthology.org/2025.findings-naacl.322/
-scholar: 4TOpqqG69KYC # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/BBeeChu/RMTS

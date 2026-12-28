@@ -14,13 +14,11 @@ module Jekyll
 
     def generate(site)
       usernames = site.data.dig("repositories", "github_users") || []
-      repo_names = (site.data.dig("repositories", "project_repos") || []) + paper_repos(site)
-      repo_names.uniq!
+      repo_names = site.data.dig("repositories", "project_repos") || []
+      return if usernames.empty? && repo_names.empty?
 
       cache = load_cache
-      data = cache["data"] || {}
-      data["users"] ||= {}
-      data["repos"] ||= {}
+      data = cache["data"] || { "users" => {}, "repos" => {} }
 
       if cache_stale?(cache)
         headers = api_headers
@@ -42,14 +40,6 @@ module Jekyll
     end
 
     private
-
-    # "owner/name" of every GitHub repository a paper links to as its Code
-    def paper_repos(site)
-      docs = site.collections["publications"]&.docs || []
-      docs.flat_map { |doc| doc.data["links"] || [] }
-          .select { |link| link["name"] == "Code" && link["url"].to_s.start_with?("https://github.com/") }
-          .map { |link| link["url"].delete_prefix("https://github.com/").chomp("/") }
-    end
 
     def api_headers
       headers = {

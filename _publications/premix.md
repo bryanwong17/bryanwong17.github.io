@@ -6,7 +6,6 @@ authors: "Bryan Wong and Mun Yong Yi"
 venue: "Preprint 2024"
 summary: "PreMix combines self-supervised pre-training on unlabeled pathology images with feature mixing to improve classification when labels are limited."
 paperurl: https://arxiv.org/abs/2408.01162
-scholar: zYLM7Y9cAGgC # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/bryanwong17/PreMix

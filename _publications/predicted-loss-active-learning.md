@@ -6,7 +6,6 @@ authors: "Mujin Kim, Willmer Rafell Quiñones Robles, Young Sin Ko, Bryan Wong, 
 venue: "BMC Medical Imaging 2024"
 summary: "We use predicted loss to choose the most informative images to label while filtering out noisy ones."
 paperurl: https://link.springer.com/article/10.1186/s12880-023-01170-8
-scholar: 9yKSN-GCB0IC # Google Scholar article id, for the citation count
 figure: pub_predictedlossal_thumb
 figure_width: 1479
 figure_height: 1060

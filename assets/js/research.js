@@ -45,7 +45,7 @@
   });
 })();
 
-// GitHub stars: the page carries the counts from the last build, and the visitor's browser
+// GitHub stars on the Code page: the page carries the counts from the last build, and the visitor's browser
 // refreshes them, keeping the result for an hour.
 (() => {
   const items = [...document.querySelectorAll("[data-repo]")];

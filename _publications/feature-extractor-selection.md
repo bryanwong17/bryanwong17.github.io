@@ -6,7 +6,6 @@ authors: "Bryan Wong, Sungrae Hong, and Mun Yong Yi"
 venue: "IEEE ISBI 2025"
 summary: "We compare feature extractors for gigapixel images and find that the self-supervised learning method matters more than using same-domain data."
 paperurl: https://doi.org/10.1109/ISBI60581.2025.10981015
-scholar: qxL8FJ1GzNcC # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/bryanwong17/MIL-Feature-Extractor-Selection

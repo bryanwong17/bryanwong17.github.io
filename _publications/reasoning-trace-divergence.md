@@ -6,7 +6,6 @@ authors: "Anastasiia Kazmina, Constantin Venhoff, Bryan Wong, Sungrae Hong, Yuto
 venue: "MICCAI 2026"
 summary: "We show that when small image changes shift a multimodal model’s reasoning, its answer is less reliable, even if that answer stays the same."
 paperurl: https://papers.miccai.org/miccai-2026/0865-Paper6450.html
-scholar: IWHjjKOFINEC # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/anastlibr99/reasoning-trace-divergence-blackbox-mllms-histopath

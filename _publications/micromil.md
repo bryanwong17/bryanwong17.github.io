@@ -6,7 +6,6 @@ authors: "Jongwoo Kim*, Bryan Wong*, Huazhu Fu, Willmer Rafell Quiñones Robles,
 venue: "MICCAI 2025"
 summary: "MicroMIL is the first weakly supervised multiple instance learning framework for conventional microscopes, linking representative images in a graph."
 paperurl: https://papers.miccai.org/miccai-2025/0566-Paper0707.html
-scholar: 4DMP91E08xMC # Google Scholar article id, for the citation count
 links:
   - name: Code
     url: https://github.com/bryanwong17/MicroMIL

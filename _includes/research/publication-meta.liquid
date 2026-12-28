@@ -1,6 +1,5 @@
 {% assign paper = include.paper %}
 {% include research/publication-authors.liquid paper=paper %}
 <p class="publication-venue">
-  <span>{{ paper.venue }}</span>
-  {% include research/paper-stats.liquid paper=paper %}
+  {{ paper.venue }}
 </p>

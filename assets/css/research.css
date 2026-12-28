@@ -464,57 +464,6 @@ html:has(.figure-viewer[open]) {
   font-weight: 610;
   color: var(--ink);
 }
-/* Citation and star counts beside the venue */
-.publication-venue {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 0.9rem;
-}
-.paper-stats {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.paper-stats .stat {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32em;
-  padding: 0.04rem 0.55rem 0.04rem 0.45rem;
-  border: 1px solid var(--rule);
-  border-radius: 99px;
-  color: var(--text);
-  font-size: 0.78rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  line-height: 1.55;
-  text-decoration: none;
-  transition:
-    border-color 0.15s,
-    color 0.15s;
-}
-.paper-stats .stat[hidden] {
-  display: none;
-}
-.paper-stats .stat .icon {
-  width: 0.95em;
-  height: 0.95em;
-  color: var(--muted);
-}
-.paper-stats .icon-scholar {
-  width: 1.1em;
-  height: 1.1em;
-  stroke-width: 2;
-}
-.paper-stats .stat:hover {
-  border-color: var(--blue);
-  color: var(--ink);
-}
-.paper-stats .n {
-  font-weight: 620;
-  color: var(--ink);
-}
 .publication-links {
   margin-top: 0.68rem;
   gap: 1.25rem;
@@ -643,10 +592,26 @@ html:has(.figure-viewer[open]) {
   color: var(--muted);
   font-size: 0.9rem;
 }
-.repo-meta span {
+.repo-meta span,
+.repo-meta a {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
+}
+.repo-meta a {
+  color: inherit;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.repo-meta a:hover {
+  color: var(--blue);
+}
+.repo-meta a[hidden] {
+  display: none;
+}
+.repo-meta .n,
+.repo-meta .unit {
+  display: inline;
 }
 .repos.selected {
   padding: 0.6rem 0 2.5rem;
